@@ -1,0 +1,40 @@
+name: Claude Issue Triage
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  triage:
+    if: contains(github.event.issue.labels.*.name, 'bug')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Bug Triage Assessment
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            You are a bug triage assistant.
+
+            ISSUE: ${{ github.event.issue.html_url }}
+            TITLE: "${{ github.event.issue.title }}"
+
+            BODY:
+            ${{ github.event.issue.body }}
+
+            Respond directly to the issue with your assessment.
+          allowed_non_write_users: '*'
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          claude_args: |
+            --model claude-sonnet-4-5
+            --allowedTools "Bash(gh issue comment:*),Bash(gh issue view:*),Read,WebFetch,Glob,Grep"

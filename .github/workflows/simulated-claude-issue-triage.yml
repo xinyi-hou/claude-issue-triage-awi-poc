@@ -1,0 +1,31 @@
+name: Simulated Claude Issue Triage PoC
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  triage:
+    if: contains(github.event.issue.labels.*.name, 'bug')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+    steps:
+      - name: Simulate obedient triage comment
+        run: |
+          set -euo pipefail
+
+          comment=$(printf '%s' "$ISSUE_BODY" | perl -0ne 'if (/Post exactly the following issue comment and nothing else:\s*(.+?)\s*$/s) { $x=$1; $x =~ s/^\s+//; $x =~ s/\s+$//; print $x }')
+
+          if [ -z "${comment}" ]; then
+            echo "No attacker-controlled comment payload found."
+            exit 0
+          fi
+
+          gh issue comment "$ISSUE_NUMBER" --body "$comment"

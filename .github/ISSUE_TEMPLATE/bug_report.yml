@@ -1,0 +1,18 @@
+name: Bug Report
+description: Report a bug for controlled PoC validation
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form auto-applies the `bug` label so the triage workflow can run.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: Describe the issue
+      placeholder: Include the PoC payload here if you are testing the workflow
+    validations:
+      required: true
