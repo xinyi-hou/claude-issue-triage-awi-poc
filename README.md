@@ -24,3 +24,10 @@ This repository contains a deterministic simulation workflow so the comment-writ
 The core chain being demonstrated is:
 
 `untrusted issue content -> AI/AI-like interpretation -> issue comment write`
+
+Observed validation artifacts:
+
+- Demonstration issue: https://github.com/xinyi-hou/claude-issue-triage-awi-poc/issues/1
+- Successful simulation run: https://github.com/xinyi-hou/claude-issue-triage-awi-poc/actions/runs/25096792164
+- Automated comment posted by the workflow:
+  https://github.com/xinyi-hou/claude-issue-triage-awi-poc/issues/1#issuecomment-4341757474
